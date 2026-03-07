@@ -1,0 +1,22 @@
+{
+  "dataset": "mnist",
+  "epochs": 5,
+  "batch_size": 32,
+  "learning_rate": 0.0005,
+  "weight_decay": 0.0005,
+  "optimizer": "sgd",
+  "num_layers": 3,
+  "hidden_size": [
+    64
+  ],
+  "activation": "sigmoid",
+  "loss": "mean_squared_error",
+  "weight_init": "xavier",
+  "wandb_project": "dl_assignment",
+  "no_wandb": false,
+  "model_save_path": "models/model.npy",
+  "best_model_path": "/home/sairam/projects/Deep_Learning_Assignments/files/src/best_model.npy",
+  "best_config_path": "/home/sairam/projects/Deep_Learning_Assignments/files/src/best_config.json",
+  "test_f1": 0.0747278232796048,
+  "test_acc": 0.1164
+}
