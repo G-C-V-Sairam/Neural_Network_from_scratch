@@ -172,8 +172,8 @@ def main():
         wandb_run.finish()
 
     # ---- Save regular model ----------------------------------------------
-    model.save_model()
-    print(f"Model saved to {args.model_save_path}")
+    # model.save_model()
+    # sprint(f"Model saved to {args.model_save_path}")
 
     # ---- Save best model & config (by test F1) ---------------------------
     os.makedirs(os.path.dirname(args.best_model_path) if os.path.dirname(args.best_model_path) else '.', exist_ok=True)
