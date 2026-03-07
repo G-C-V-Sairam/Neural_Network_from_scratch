@@ -45,7 +45,7 @@ def parse_arguments():
     parser.add_argument('-nhl', '--num_layers', type=int, default=3,
                         help='Number of hidden layers')
 
-    parser.add_argument('-sz', '--hidden_size', type=str, nargs='+', default=['128'],
+    parser.add_argument('-sz', '--hidden_size', type=str, nargs='+', default=['128,128,128'],
                         help='Number of neurons in each hidden layer (space separated)')
 
     parser.add_argument('-a', '--activation', type=str, default='relu',
@@ -173,21 +173,21 @@ def main():
 
     # ---- Save regular model ----------------------------------------------
     # model.save_model()
-    # sprint(f"Model saved to {args.model_save_path}")
+    # print(f"Model saved to {args.model_save_path}")
 
-    # ---- Save best model & config (by test F1) ---------------------------
-    os.makedirs(os.path.dirname(args.best_model_path) if os.path.dirname(args.best_model_path) else '.', exist_ok=True)
-    np.save(args.best_model_path, model.get_weights(), allow_pickle=True)
-    print(f"Best model saved to {args.best_model_path}")
+    # # ---- Save best model & config (by test F1) ---------------------------
+    # os.makedirs(os.path.dirname(args.best_model_path) if os.path.dirname(args.best_model_path) else '.', exist_ok=True)
+    # np.save(args.best_model_path, model.get_weights(), allow_pickle=True)
+    # print(f"Best model saved to {args.best_model_path}")
 
-    config = {k: v for k, v in vars(args).items()
-              if isinstance(v, (int, float, str, bool, list))}
-    config["test_f1"]  = float(test_f1)
-    config["test_acc"] = float(test_acc)
-    os.makedirs(os.path.dirname(args.best_config_path) if os.path.dirname(args.best_config_path) else '.', exist_ok=True)
-    with open(args.best_config_path, "w") as f:
-        json.dump(config, f, indent=2)
-    print(f"Best config saved to {args.best_config_path}")
+    # config = {k: v for k, v in vars(args).items()
+    #           if isinstance(v, (int, float, str, bool, list))}
+    # config["test_f1"]  = float(test_f1)
+    # config["test_acc"] = float(test_acc)
+    # os.makedirs(os.path.dirname(args.best_config_path) if os.path.dirname(args.best_config_path) else '.', exist_ok=True)
+    # with open(args.best_config_path, "w") as f:
+    #     json.dump(config, f, indent=2)
+    # print(f"Best config saved to {args.best_config_path}")
 
     print("Training complete!")
 
