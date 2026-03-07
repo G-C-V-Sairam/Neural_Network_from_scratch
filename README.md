@@ -1,7 +1,7 @@
 # DA6401 – Assignment 1: Multi-Layer Perceptron for Image Classification
 
 > **W&B Report:** https://wandb.ai/da25m012-indian-institute-of-technology-madras/dl_assignment/reports/Assgn1--VmlldzoxNjEzMzUzMQ?accessToken=n3xy6tneze465utp50f4qjl9231xkx9i4pqesxnxl2nk34cg29oor2e3npwed1nm
-> **GitHub Repository:** https://github.com/da25m012/DL-Assignment-1
+> **GitHub Repository:** https://github.com/da25m012/DL_Assgn1
 
 ---
 
